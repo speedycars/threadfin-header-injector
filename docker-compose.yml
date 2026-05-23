@@ -1,0 +1,20 @@
+services:
+  threadfin-header-injector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: threadfin-header-injector:latest
+    container_name: threadfin-header-injector
+    command:
+      - mitmdump
+      - -s
+      - mitmproxyserver.py
+      - --listen-host
+      - 0.0.0.0
+      - --listen-port
+      - "6088"
+    ports:
+      - "6088:6088"
+    volumes:
+      - ./mitmproxyserver.py:/app/mitmproxyserver.py:ro
+
